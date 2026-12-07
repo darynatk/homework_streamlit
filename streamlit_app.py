@@ -14,8 +14,10 @@ PRICES = {
     "delete_object": 0.0,
 }
 
-# What the app did behind the scenes while drawing the page
-under_the_hood = []
+# What the app did behind the scenes. Kept in session_state so it survives reruns (every click is a rerun)
+if "under_the_hood" not in st.session_state:
+    st.session_state.under_the_hood = []
+under_the_hood = st.session_state.under_the_hood
 
 
 def add_under_the_hood(timestamp, service, event, comment):
