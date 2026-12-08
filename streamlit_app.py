@@ -14,7 +14,7 @@ PRICES = {
     "delete_object": 0.0,
 }
 
-# What the app did behind the scenes. Kept in session_state so it survives reruns (every click is a rerun)
+# Under the hood section
 if "under_the_hood" not in st.session_state:
     st.session_state.under_the_hood = []
 under_the_hood = st.session_state.under_the_hood
@@ -29,7 +29,7 @@ def display_under_the_hood():
         st.dataframe(under_the_hood, hide_index=True)
 
 
-# Same timing + logging as list_buckets in class, but reusable for every S3 call
+# Same timing, logging as list_buckets in class reusable for every S3 call
 def call_s3(s3, operation, **kwargs):
     start = time.perf_counter()
     response = getattr(s3, operation)(**kwargs)
@@ -80,10 +80,10 @@ password = st.text_input("Password", type="password")
 if username != os.environ["APP_USERNAME"] or password != os.environ["APP_PASSWORD"]:
     st.stop()
 
-# Creating the client doesn't call AWS, so it can sit outside the try
+
 s3 = boto3.client("s3")
 
-# 1. Pick a bucket (dropdown replaces the class table, metric and chart)
+# 1. Pick a bucket 
 try:
     response = call_s3(s3, "list_buckets")
 except (ClientError, BotoCoreError) as e:
@@ -97,7 +97,7 @@ if bucket is None:
     display_under_the_hood()
     st.stop()
 
-# 2. Upload a file (button disabled until a file is picked)
+# 2. Upload a file 
 st.subheader("Upload a file")
 uploaded_file = st.file_uploader("Choose a file")
 if st.button("Upload", disabled=uploaded_file is None):
